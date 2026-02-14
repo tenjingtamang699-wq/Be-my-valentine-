@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap');
+
+        /* --- Global Styles --- */
+        body {
+            margin: 0;
+            padding: 0;
+            /* Default Pink Background */
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffe6e6;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            transition: background 1.5s ease; /* Smooth transition for sunset */
+        }
+
+        /* Sunset Background Class */
+        body.sunset-mode {
+            background: linear-gradient(to bottom, #355c7d, #6c5b7b, #c06c84); /* Evening/Sunset vibes */
+            background: linear-gradient(to bottom, #ff7e5f, #feb47b); /* Warm Sunset */
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+        }
+
+        h1, h2 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #59303a;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+        }
+
+        .btn-yes, .btn-continue, .btn-replay {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-no, .btn-end {
+            background-color: #ffb3c1;
+            color: #59303a;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Sections (Hidden by default) --- */
+        .step {
+            display: none;
+            animation: fadeIn 0.8s;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes ringSparkle {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Floating Hearts Background */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 77, 109, 0.3);
+            animation: flyUp 10s linear infinite;
+        }
+
+        @keyframes flyUp {
+            0% { bottom: -10%; opacity: 1; }
+            100% { bottom: 110%; opacity: 0; }
+        }
+
+        /* Specific Elements */
+        #cat-img { max-width: 250px; }
+        
+        #ring-anim {
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffd700;
+            animation: ringSparkle 2s infinite;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <div class="container">
+        
+        <div id="step-1" class="step active">
+            <img src="https://media.tenor.com/On7kvXhzml4AAAAj/loading-bear.gif" alt="Cute Teddy Bear">
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-group">
+                <button class="btn-yes" onclick="handleYesStep1()">Yes</button>
+                <button class="btn-no" id="no-btn-1" onclick="handleNoStep1()">No</button>
+            </div>
+        </div>
+
+        <div id="step-2" class="step">
+            <img id="cat-img" src="https://media.tenor.com/f0I_z-p5c0cAAAAi/peach-goma-peach-and-goma.gif" alt="Cuddling Cats">
+            <h1 style="font-size: 2rem;">I knew you loved me! ❤️</h1>
+            <button class="btn-continue" onclick="nextStep(3)">Continue</button>
+        </div>
+
+        <div id="step-3" class="step">
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Bear Kiss">
+            <h1>I Love You!</h1>
+            <button class="btn-continue" onclick="nextStep(4)">Continue</button>
+        </div>
+
+        <div id="step-4" class="step">
+            <img id="ring-anim" src="https://media.tenor.com/S5hLhB8qB2QAAAAi/propose-marriage-proposal.gif" alt="Diamond Ring">
+            <h1>Will you be mine?</h1>
+            <div class="btn-group">
+                <button class="btn-yes" onclick="handleYesStep4()">Yes</button>
+                <button class="btn-no" id="no-btn-4" onclick="handleNoStep4()">No</button>
+            </div>
+        </div>
+
+        <div id="step-5" class="step">
+            <img src="https://media.tenor.com/8Nn3l3Zq4WAAAAAi/love-you.gif" alt="Sunset Love">
+            <h1>Let's be happy forever ❤️</h1>
+            <p>You are my sunshine.</p>
+            <div class="btn-group">
+                <button class="btn-replay" onclick="replay()">Replay</button>
+                <button class="btn-end" onclick="endGame()">End</button>
+            </div>
+        </div>
+
+        <div id="step-6" class="step">
+            <h2>Goodbye! 👋</h2>
+            <p>Closing the page...</p>
+        </div>
+
+    </div>
+
+    <script>
+        // State variables
+        let noCount1 = 0;
+        let noCount4 = 0;
+        
+        const bgHearts = document.getElementById('bg-hearts');
+
+        // --- STEP 1 LOGIC ---
+        function handleNoStep1() {
+            noCount1++;
+            updateNoButton(document.getElementById('no-btn-1'), noCount1);
+        }
+
+        function handleYesStep1() {
+            createExplosionOfHearts();
+            nextStep(2);
+        }
+
+        // --- STEP 4 LOGIC (Proposal) ---
+        function handleNoStep4() {
+            noCount4++;
+            updateNoButton(document.getElementById('no-btn-4'), noCount4);
+        }
+
+        function handleYesStep4() {
+            createExplosionOfHearts();
+            // Trigger Sunset Mode
+            document.body.classList.add('sunset-mode');
+            nextStep(5);
+        }
+
+        // --- SHARED "NO" BUTTON LOGIC ---
+        function updateNoButton(btn, count) {
+            if (count === 1) {
+                btn.innerText = "Think Again";
+                btn.style.backgroundColor = "#ff8fa3";
+            } else if (count === 2) {
+                btn.innerText = "How dare u! Think Again!";
+                btn.style.backgroundColor = "#e01e37";
+                btn.style.color = "white";
+                btn.style.animation = "shake 0.5s";
+                setTimeout(() => btn.style.animation = "none", 500); // Reset animation
+            } else if (count === 3) {
+                btn.style.display = "none";
+            }
+        }
+
+        // --- NAVIGATION ---
+        function nextStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            // Show requested step
+            document.getElementById('step-' + stepNumber).classList.add('active');
+        }
+
+        // --- FINAL ACTIONS ---
+        function replay() {
+            // Reset state
+            noCount1 = 0;
+            noCount4 = 0;
+            
+            // Reset buttons
+            resetNoButton('no-btn-1');
+            resetNoButton('no-btn-4');
+
+            // Remove Sunset Mode
+            document.body.classList.remove('sunset-mode');
+
+            // Go back to start
+            nextStep(1);
+        }
+
+        function resetNoButton(id) {
+            const btn = document.getElementById(id);
+            btn.style.display = "block";
+            btn.innerText = "No";
+            btn.style.backgroundColor = "#ffb3c1";
+            btn.style.color = "#59303a";
+        }
+
+        function endGame() {
+            nextStep(6);
+            setTimeout(() => {
+                window.location.href = "about:blank"; // Fallback close
+                window.close(); 
+            }, 2000);
+        }
+
+        // --- BACKGROUND ANIMATION ---
+        function createFloatingHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 7 + 's';
+            heart.style.fontSize = Math.random() * 1 + 1 + 'rem';
+            bgHearts.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 10000);
+        }
+
+        setInterval(createFloatingHearts, 500);
+
+        function createExplosionOfHearts() {
+            for(let i=0; i<50; i++) {
+                setTimeout(createFloatingHearts, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
